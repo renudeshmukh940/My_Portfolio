@@ -95,7 +95,7 @@ function About() {
                             
                             <div className="space-y-6 text-slate-600 font-medium leading-[1.8]">
                                 <p>
-                                    Hi There, I&apos;m an <span className="text-blue-600 font-black">Assistant System Engineer</span> at MPOnline Limited Bhopal. Specialist in ASP.Net, C#, and SQL architecture, engineering solutions for high-stakes projects like MPPSC and WCDR.
+                                    Hi There, I&apos;m an <span className="text-blue-600 font-black">Assistant System Engineer</span> at MPOnline Limited, specializing in ASP.NET, C#, SQL architecture, Python, Angular, AI, Machine Learning, LLMs, and Generative AI. I engineer scalable and secure solutions for high-stakes government projects like Madhya Pradesh Public Service Commission, Women and Child Development Department, and Madhya Pradesh Board of Secondary Education. Experienced in application development, database design, automation, reporting, and AI-driven systems for secure and large-scale public service platforms.
                                 </p>
                                 <p>
                                     Embedded at the intersection of <span className="text-slate-900 font-black">Data Analysis</span> and <span className="text-slate-900 font-black">Web Development</span>, I architect systems that don&apos;t just store information, but drive strategy.
