@@ -1,0 +1,151 @@
+export const personalProjects = [
+    {
+        id: 1,
+        title: 'Zomato Business Analysis',
+        category: 'Data Analyst',
+        tag: 'data_analyst',
+        image: '/images/projects/zomato.png',
+        description: "Analyzed food sales across India with SQL and visualized order and restaurant trends in Power BI.",
+        techStack: 'SQL, Data Analysis, PowerBI',
+        link: '/DemoProject3',
+        video: '',
+        code: 'https://github.com/renudeshmukh940/'
+    },
+
+    {
+        id: 2,
+        title: 'Object Detection',
+        category: 'Machine Learning',
+        tag: 'machine_learning',
+        image: '/images/projects/obj.png',
+        description: "A browser demo that detects objects in uploaded images and draws labeled bounding boxes with confidence scores.",
+        techStack: 'Deep Learning, Transfer Learning, NextJS, APIs',
+        link: '/ObjectDetection',
+        video: 'https://firebasestorage.googleapis.com/v0/b/newtry-d602d.appspot.com/o/objectDetection.mp4?alt=media&token=77e06830-85df-49b8-9a6b-b8183ac2f7e4',
+        code: 'https://github.com/renudeshmukh940/My_Portfolio/blob/main/src/pages/ObjectDetection.js'
+    },
+
+    {
+        id: 3,
+        title: 'Pizza Sales Analysis',
+        category: 'Data Analyst',
+        tag: 'data_analyst',
+        image: '/images/projects/sales.png',
+        description: "An interactive Power BI dashboard with date, category, and size filters for exploring pizza sales.",
+        techStack: 'SQL, Data Analysis, PowerBI',
+        link: '/DemoProject1',
+        video: '',
+        code: 'https://github.com/renudeshmukh940/Sales_DataAnalysis'
+    },
+    {
+        id: 4,
+        title: 'eCommerce Analysis',
+        category: 'Data Analyst',
+        tag: 'data_analyst',
+        image: '/images/projects/ecommerce.png',
+        description: "Cleaned and joined open sales data in SQL and built a Power BI dashboard to explore revenue, profit, and purchase patterns.",
+        techStack: 'Data Analysis, SQL, PowerBI',
+        link: '/DemoProject2',
+        video: '',
+        code: 'https://github.com/renudeshmukh940/ECommerece_Data_Analysis'
+    },
+
+    {
+        id: 5,
+        title: 'Cancer Classification',
+        category: 'Deep Learning',
+        tag: 'machine_learning',
+        image: '/images/projects/cc.png',
+        description: "An experimental chest cancer classification project with a model training and deployment pipeline.",
+        techStack: 'AWS EC2, S3, ECR, git Actions, MlFLow, DVC, Dagshub',
+        link: '',
+        video: 'https://firebasestorage.googleapis.com/v0/b/newtry-d602d.appspot.com/o/cancer_classification.mp4?alt=media&token=567c6522-feec-4ce9-8848-72eb7f978c0c',
+        code: 'https://github.com/renudeshmukh940/Chest-Cancer-Detection'
+    },
+    {
+        id: 6,
+        title: 'Job Search Agent',
+        category: 'SAAS-AI',
+        tag: 'sda',
+        image: '/images/projects/job.png',
+        description: "A job-search tool that takes a role and company names and returns links to relevant job postings.",
+        techStack: 'LLMs, Agents, Flask, Prompt Engineering, React NextJS, APIS, Hooks, CrewAI',
+        link: '',
+        video: 'https://firebasestorage.googleapis.com/v0/b/newtry-d602d.appspot.com/o/Job%20Searching%20Agent%20-%20Made%20with%20Clipchamp.mp4?alt=media&token=4e862d09-47d1-4604-b942-66403e7c8f52',
+        code: 'https://github.com/renudeshmukh940/Job-Posting-Search-Agent'
+    },
+    {
+        id: 7,
+        title: 'Violence Detection',
+        category: 'Machine Learning',
+        tag: 'machine_learning',
+        image: '/images/projects/violence.jpg',
+        description: "An experimental video classifier that uses frame sequences to flag potentially violent activity.",
+        techStack: 'Deep Learning, Transfer Learning, CNNs, LSTM, Python, Flask, SocketIO, Inception V-NET',
+        link: '',
+        video: 'https://firebasestorage.googleapis.com/v0/b/newtry-d602d.appspot.com/o/violence_detection_video.mp4?alt=media&token=40857c30-3972-47dd-8ffd-e05c214e44dc',
+        code: 'https://github.com/renudeshmukh940/violencedetection'
+    },
+
+    {
+        id: 8,
+        title: 'Get Nutrition AI',
+        category: 'Artificial Intelligence',
+        tag: 'ai',
+        image: '/images/projects/NUTRITION.jpg',
+        description: "A nutrition assistant project built with Python, LLM workflows, and a Gradio interface.",
+        techStack: 'Python, LLMs, Agents, CrewAI, API, Gradio',
+        link: '',
+        video: 'https://firebasestorage.googleapis.com/v0/b/newtry-d602d.appspot.com/o/Nutrition-AI.mp4?alt=media&token=75229000-c38d-454a-807c-9b82df174bc5',
+        code: 'https://github.com/renudeshmukh940/Nutritionist_AI'
+    },
+    {
+        id: 9,
+        title: 'ATS Résumé Checker',
+        category: 'Artificial Intelligence',
+        tag: 'ai',
+        image: '/images/projects/ats1.png',
+        description: "Compares a résumé with a job description to surface missing keywords and suggest improvements.",
+        techStack: 'Python, LLMs, Streamlit, Prompt Engineering',
+        link: '',
+        video: '',
+        code: 'https://github.com/renudeshmukh940/ATS_Resume_Checker'
+    },
+    {
+        id: 10,
+        title: 'ATS Résumé Scanner App',
+        category: 'AI-Software',
+        tag: 'sda',
+        image: '/images/projects/ats1.png',
+        description: "A Flutter app that checks résumés for relevant keywords and suggests revisions for target job roles.",
+        techStack: 'Flutter, Dart, Firebase, Firebase-Cloud, Rest-API, LLMs',
+        link: '',
+        video: 'https://firebasestorage.googleapis.com/v0/b/newtry-d602d.appspot.com/o/savantGEN.mp4?alt=media&token=e0bae2d9-ec42-4ff7-ba98-e4e420bfd5eb',
+        code: 'https://github.com/Saurabh7Goku/SavantGen-AI'
+    },
+    {
+        id: 11,
+        title: 'AI Chat Application',
+        category: 'Artificial Intelligence',
+        tag: 'ai',
+        image: '/images/projects/chatbot.jpg',
+        description: "A Streamlit chat application that connects to language models hosted on Hugging Face.",
+        techStack: 'Python, Streamlit, LLM, API, HuggingFace and Huggingface Spaces',
+        link: '',
+        video: '',
+        code: 'https://github.com/renudeshmukh940/ChatApp',
+
+    },
+    {
+        id: 12,
+        title: 'Billboards Data Analysis',
+        category: 'Data Analysis',
+        tag: 'data_analyst',
+        image: '/images/projects/billboards.png',
+        description: "An interactive analysis of Billboard Hot 100 lyrics with filters for year and genre, repetition counts, and sentiment scoring.",
+        techStack: 'Python, JavaScript, Data analysis, NLTK, NLP, rule-based sentiment analysis',
+        link: '',
+        video: '',
+        code: 'https://github.com/renudeshmukh940/Billboard_DataAnalysis',
+    },
+];

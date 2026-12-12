@@ -1,23 +1,28 @@
-import ContactUs from '@/components/ContactUs'
-import React from 'react';
 import Head from 'next/head';
-import TransitionEffect from '@/components/TransitionEffect';
+import { useRouter } from 'next/router';
+import { ArrowUpRight, Linkedin, Mail } from 'lucide-react';
+import ContactForm from '@/components/ContactUs';
+import { links, services } from '@/data/work';
 
+export default function Contacts() {
+  const { query } = useRouter();
+  const service = services.find(({ id }) => id === query.service);
 
-export const Contacts = () => {
   return (
-    <>
+    <main className="site-container site-section inquiry-layout">
       <Head>
-        <title>Renu | Contact Page</title>
-        <meta name="description" content="Feel free to contact me." />
+        <title>Discuss a Project | Renu Deshmukh</title>
+        <meta name="description" content="Discuss an AI automation, document processing, analytics, or web application project with Renu Deshmukh." />
       </Head>
-      <TransitionEffect />
-      <div>
-                <ContactUs />
-            </div>
-      
-    </>
+      <div className="site-page-heading inquiry-heading">
+        <h1>Let&apos;s discuss your project.</h1>
+        <p>Share the problem you&apos;re trying to solve, who uses the workflow, and what you&apos;d like to build.</p>
+        <div className="inquiry-links">
+          <a href={`mailto:${links.email}`}><Mail size={19} /> {links.email} <ArrowUpRight size={15} /></a>
+          <a href={links.linkedin}><Linkedin size={19} /> LinkedIn <ArrowUpRight size={15} /></a>
+        </div>
+      </div>
+      <ContactForm suggestedSubject={service?.title ?? ''} />
+    </main>
   );
-};
-
-export default Contacts;
+}

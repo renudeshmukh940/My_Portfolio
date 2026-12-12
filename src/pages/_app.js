@@ -1,29 +1,31 @@
-import Footer from '@/components/Footer';
-import NavBar from '@/components/NavBar'
-import '@/styles/globals.css'
-import { Montserrat } from "next/font/google";
-import Head from "next/head";
+import Head from 'next/head';
+import { useRouter } from 'next/router';
+import { Instrument_Sans } from 'next/font/google';
+import { MotionConfig } from 'framer-motion';
+import { PortfolioFooter, PortfolioHeader } from '@/components/PortfolioShell';
+import '@/styles/globals.css';
+import '@/styles/portfolio.css';
 
-const montserrat = Montserrat(
-  {
-    subsets: ["latin"],
-    variable: "--font-mont"
-  }
-)
+const instrumentSans = Instrument_Sans({ subsets: ['latin'], variable: '--font-portfolio', display: 'swap', adjustFontFallback: false });
+const redesigned = new Set(['/', '/projects', '/CompanyProjects', '/work/[slug]', '/contacts', '/about', '/blogs']);
 
 export default function App({ Component, pageProps }) {
-  return (
-    <>
-      <Head>
-        <meta name="viewport" content="widht=device-width, initial-scale=1" />
-        <link rel="shortcut icon" href='../fav/favicon1.ico' />
-      </Head>
-      <main className={`${montserrat.variable} font-mont pt-24 md:pt-20 bg-white min-h-screen`}>
-        <NavBar />
-        <Component {...pageProps} />
-        <Footer />
-      </main>
-    </>
+  const { pathname } = useRouter();
+  const isArticle = pathname.startsWith('/Blog/');
 
-  )
+  return (
+    <MotionConfig reducedMotion="user">
+      <Head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" href="/fav/favicon1.ico" />
+      </Head>
+      <div className={`${instrumentSans.variable} portfolio-site`}>
+        <PortfolioHeader />
+        <div id="main-content" tabIndex={-1} className={isArticle ? 'site-legacy site-article' : redesigned.has(pathname) ? undefined : 'site-legacy'}>
+          <Component {...pageProps} />
+        </div>
+        <PortfolioFooter />
+      </div>
+    </MotionConfig>
+  );
 }
