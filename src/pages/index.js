@@ -2,13 +2,12 @@ import Head from 'next/head';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDown, ArrowUpRight, ChartNoAxesCombined, CodeXml, Download, ScanLine, Workflow } from 'lucide-react';
-import WorkflowPreview from '@/components/WorkflowPreview';
+import SkillGalaxy from '@/components/SkillGalaxy';
 import { WorkCard } from '@/components/WorkCards';
 import { ProjectCTA, SectionHeading } from '@/components/PortfolioSections';
 import { featuredProjects, links, services } from '@/data/work';
 
 const serviceIcons = [ScanLine, Workflow, ChartNoAxesCombined, CodeXml];
-const toolkit = ['Python', 'n8n', 'SQL Server', 'Power BI', 'ASP.NET', 'React'];
 
 export default function Home() {
   return (
@@ -28,11 +27,7 @@ export default function Home() {
               <Link className="site-button site-button-outline" href="/contacts">Discuss a project <ArrowUpRight size={17} /></Link>
             </div>
           </div>
-          <WorkflowPreview />
-        </div>
-        <div className="site-container hero-toolkit">
-          <span className="site-kicker">Tools I build with</span>
-          <ul aria-label="Core technologies">{toolkit.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+          <SkillGalaxy />
         </div>
       </section>
       <section id="selected-work" className="site-section site-container" aria-labelledby="selected-work-heading">
