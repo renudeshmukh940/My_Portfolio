@@ -104,7 +104,7 @@ function Timeline({ reduced }) {
     const fraction = chapter % 1;
     return Math.floor(chapter) + fraction * fraction * (3 - 2 * fraction);
   });
-  const hue = useTransform(progress, [0, 1], ['#33c6a7', '#8879f4']);
+  const mix = useTransform(progress, [0, 1], ['0%', '85%']);
   useMotionValueEvent(reduced ? scrollYProgress : progress, 'change', value => setActive(Math.round(value * last)));
   const current = milestones[active];
   const Icon = current.icon;
@@ -116,7 +116,7 @@ function Timeline({ reduced }) {
           <span key={entry.label} id={milestoneId(entry)} style={{ top: (100 * index / last) + '%' }} />
         ))}
       </div>
-      <motion.div className={styles.stage} style={{ '--accent': reduced ? '#33c6a7' : hue }}>
+      <motion.div className={styles.stage} style={{ '--mix': reduced ? '0%' : mix }}>
         <div className={'site-container ' + styles.scene}>
           <div className={styles.dial} aria-hidden="true">
             <motion.div className={styles.orbit} style={{ rotate: reduced ? 0 : turn }} />
@@ -168,7 +168,7 @@ export default function Experience() {
           <nav className={styles.route} aria-label="Jump to a career milestone">
             <svg viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
               <defs>
-                <linearGradient id="journey-line"><stop stopColor="#34b99c" /><stop offset="1" stopColor="#7787ed" /></linearGradient>
+                <linearGradient id="journey-line"><stop stopColor="var(--teal)" /><stop offset="1" stopColor="var(--alt)" /></linearGradient>
               </defs>
               <motion.path d="M66 231 C138 231 132 132 216 132 S295 171 366 171 S453 54 528 54"
                 stroke="url(#journey-line)" strokeWidth="3" fill="none"

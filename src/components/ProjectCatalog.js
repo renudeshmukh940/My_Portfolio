@@ -1,3 +1,4 @@
+import { Showcase } from './Scenes';
 import { useRef, useState } from 'react';
 import Head from 'next/head';
 import Image from 'next/image';
@@ -50,11 +51,14 @@ export default function ProjectCatalog({ professionalOnly = false }) {
         <meta name="description" content="Explore Renu Deshmukh’s work in document AI, automation, data analytics, and web applications." />
       </Head>
       <section className="site-container site-section site-catalog">
-        <header className="site-page-heading">
-          {professionalOnly && <Link href="/projects" className="site-text-link"><ArrowLeft size={16} /> All projects</Link>}
-          <h1>{title}</h1>
-          <p>{professionalOnly ? 'Public service systems, document automation, reporting, and community projects.' : 'Browse client work, public service platforms, and hands-on builds in AI, analytics, and software.'}</p>
-        </header>
+        <div className="scene-heading">
+          <header className="site-page-heading">
+            {professionalOnly && <Link href="/projects" className="site-text-link"><ArrowLeft size={16} /> All projects</Link>}
+            <h1>{title}</h1>
+            <p>{professionalOnly ? 'Public service systems, document automation, reporting, and community projects.' : 'Browse client work, public service platforms, and hands-on builds in AI, analytics, and software.'}</p>
+          </header>
+          <Showcase key={filter + skillName + query} items={visible} onOpen={showDetails} />
+        </div>
         <div className="catalog-controls">
           {!professionalOnly && (
             <div role="group" aria-label="Filter work" className="site-filter-list">
@@ -82,7 +86,7 @@ export default function ProjectCatalog({ professionalOnly = false }) {
             setSkillName('');
           }}>Clear filters <X size={14} /></button>}
         </div>
-        <div className="work-grid">
+        <div className="work-grid" key={filter + skillName}>
           {visible.map((project) => <WorkCard key={project.slug || project.id} project={project} onDetails={showDetails} />)}
         </div>
       </section>

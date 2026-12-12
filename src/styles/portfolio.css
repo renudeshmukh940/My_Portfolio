@@ -295,14 +295,6 @@
   .hero-copy h1 { font-size: clamp(2.6rem, 12vw, 3rem); }
 }
 
-.portfolio-hero:has([data-night="true"]) {
-  background: radial-gradient(ellipse at 75% 45%, #192e53, transparent 58%), #070f20;
-  color: #fff;
-}
-.portfolio-hero:has([data-night="true"]) .hero-description { color: #c2cee3; }
-.portfolio-hero:has([data-night="true"]) :is(.hero-role, h1 em) { color: #77e2ca; }
-.portfolio-hero:has([data-night="true"]) .site-button-primary { background: #85f3d9; color: #09273c; }
-.portfolio-hero:has([data-night="true"]) :focus-visible { outline-color: #65dace; }
 .catalog-search, .catalog-count, .catalog-count button { display: flex; align-items: center; gap: 9px; }
 .catalog-search { flex-wrap: wrap; max-width: 100%; }
 .catalog-search label { min-width: 0; flex: 1; }

@@ -1,3 +1,4 @@
+import { CaseDemo } from '@/components/FeaturedWork';
 import Head from 'next/head';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -39,6 +40,7 @@ export default function CaseStudy({ project }) {
           <div className="case-narrative">
             <section><h2>The problem</h2><p>{project.problem}</p></section>
             <section><h2>What I built</h2><ul>{project.contributions.map((item) => <li key={item}>{item}</li>)}</ul></section>
+            <CaseDemo slug={project.slug} />
             <section><h2>What it delivered</h2><p>{project.outcome}</p></section>
           </div>
           <aside className="case-meta" aria-label="Project details">

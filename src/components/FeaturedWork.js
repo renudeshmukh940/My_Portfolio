@@ -59,6 +59,17 @@ function Report() {
 
 const previews = { osms: Register, chayan: Assistant, mppsc: Report };
 
+export function CaseDemo({ slug }) {
+  const Preview = previews[slug];
+  if (!Preview) return null;
+  return (
+    <section className={styles.card} data-project={slug}>
+      <h2 className="site-kicker">Try it with sample data</h2>
+      <Preview />
+    </section>
+  );
+}
+
 export default function FeaturedWork() {
   return (
     <div className="work-grid">

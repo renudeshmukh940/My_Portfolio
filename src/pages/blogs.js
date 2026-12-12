@@ -1,3 +1,5 @@
+import { Book } from '@/components/Scenes';
+import { motion } from 'framer-motion';
 import { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -24,13 +26,16 @@ export default function Blogs() {
         <title>Writing | Renu Deshmukh</title>
         <meta name="description" content="Technical articles on AI agents, transformers, and workflow automation." />
       </Head>
-      <header className="site-page-heading">
-        <h1>Writing</h1>
-        <p>Technical notes on AI agents, deep learning, and workflow automation.</p>
-      </header>
+      <div className="scene-heading">
+        <header className="site-page-heading">
+          <h1>Writing</h1>
+          <p>Technical notes on AI agents, deep learning, and workflow automation.</p>
+        </header>
+        <Book topic={category} />
+      </div>
       <div className="catalog-controls">
         <div className="site-filter-list" role="group" aria-label="Filter articles">
-          {categories.map((item) => <button key={item} type="button" aria-pressed={item === category} onClick={() => setCategory(item)}>{item}</button>)}
+          {categories.map((item) => <button key={item} type="button" aria-pressed={item === category} onClick={() => setCategory(item)}>{item}{item === category && <motion.span layoutId="topic-line" className="topic-line" />}</button>)}
         </div>
         <label className="site-search">
           <Search size={17} aria-hidden="true" />
@@ -41,11 +46,11 @@ export default function Blogs() {
       {visible.length === 0 && <p role="status">No articles match your search.</p>}
       <div className="article-list">
         {visible.map((article) => (
-          <article key={article.href}>
+          <motion.article layout="position" key={article.href}>
             <p className="site-kicker">{article.category} · {article.date}</p>
             <h2><Link href={article.href}>{article.title}<ArrowUpRight size={22} /></Link></h2>
             <p>{article.description}</p>
-          </article>
+          </motion.article>
         ))}
       </div>
     </main>

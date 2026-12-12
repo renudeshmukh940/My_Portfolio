@@ -1,6 +1,6 @@
 .hero {
-  background: radial-gradient(ellipse at 85% 35%, #9698ff26, transparent 45%),
-    radial-gradient(ellipse at 53% 76%, #51d7bd26, transparent 50%), var(--paper);
+  background: radial-gradient(ellipse at 85% 35%, var(--glow), transparent 45%),
+    radial-gradient(ellipse at 53% 76%, var(--mint), transparent 50%), var(--paper);
   border-bottom: 1px solid var(--line);
 }
 .intro {
@@ -47,13 +47,14 @@
 }
 .route span { margin-bottom: 10px; transition: transform .25s; animation: arrive .55s calc(var(--step) * .32s) backwards; }
 .route a:hover span, .route a:focus-visible span { transform: translateY(-5px) scale(1.14); }
-.route a:last-child span { background: #514fbb; color: #fff; box-shadow: 0 0 0 7px #8581eb38, 0 0 45px #807beb73; }
+.route a:last-child span { background: var(--brand); color: #fff; box-shadow: 0 0 0 7px #8581eb38, 0 0 45px #807beb73; }
 .route small { font: .77rem var(--mono); color: var(--muted); }
 @keyframes arrive { from { opacity: .25; transform: translateY(9px) scale(.75); } }
 .timeline { position: relative; height: calc(var(--count) * 100vh); }
 .targets { position: absolute; inset: 0 0 100vh; pointer-events: none; }
 .targets span[id] { position: absolute; scroll-margin-top: 0; }
 .stage {
+  --accent: color-mix(in srgb, var(--alt) var(--mix), var(--teal));
   position: sticky; top: 0; height: 100vh; overflow: clip;
   display: grid; align-items: center; padding-top: var(--nav-height);
   background: radial-gradient(circle at 26% 45%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 46%), var(--paper);

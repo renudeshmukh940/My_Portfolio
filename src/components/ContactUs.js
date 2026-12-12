@@ -8,7 +8,7 @@ const fields = [
   { name: 'message', label: 'Tell me about the project', placeholder: 'What does the process look like today? What would a better workflow do?' },
 ];
 
-export default function ContactForm({ suggestedSubject }) {
+export default function ContactForm({ suggestedSubject, onProgress }) {
   const [subject, setSubject] = useState('');
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
@@ -52,6 +52,7 @@ export default function ContactForm({ suggestedSubject }) {
       });
       if (!response.ok) throw new Error('Submission failed');
       form.reset();
+      onProgress?.(0);
       editedSubject.current = false;
       setSubject(suggestedSubject);
       setStatus('success');
@@ -63,7 +64,10 @@ export default function ContactForm({ suggestedSubject }) {
   }
 
   return (
-    <form className="inquiry-form" onSubmit={handleSubmit} aria-busy={status === 'pending'} noValidate>
+    <form className="inquiry-form" onInput={event => {
+      const values = new FormData(event.currentTarget);
+      onProgress?.(fields.filter(({ name }) => values.get(name)?.trim()).length);
+    }} onSubmit={handleSubmit} aria-busy={status === 'pending'} noValidate>
       <fieldset disabled={status === 'pending'}>
         {fields.map(({ name, label, type = 'text', autoComplete, placeholder }) => {
           const props = {

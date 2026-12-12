@@ -1,3 +1,4 @@
+import { ServicePaths } from '@/components/Scenes';
 import Head from 'next/head';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -37,6 +38,7 @@ export default function Home() {
       <section id="services" className="services-section" aria-labelledby="services-heading">
         <div className="site-section site-container">
           <SectionHeading id="services-heading" title="What I can build for you" description="Tell me where your process gets stuck. I can help build the tools that move it forward." />
+          <ServicePaths />
           <div className="services-grid">
             {services.map(({ id, title, description, project, deliverables }, index) => {
               const Icon = serviceIcons[index];

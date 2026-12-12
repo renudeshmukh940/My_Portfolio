@@ -1,5 +1,5 @@
 import Head from 'next/head';
-import Image from 'next/image';
+import { Portrait } from '@/components/Scenes';
 import Link from 'next/link';
 import { ArrowUpRight, Download } from 'lucide-react';
 import { ProjectCTA } from '@/components/PortfolioSections';
@@ -33,9 +33,7 @@ export default function About() {
             <Link className="site-text-link" href="/achievements">Achievements <ArrowUpRight size={15} /></Link>
           </div>
         </div>
-        <div className="about-photo">
-          <Image src="/images/profile/my_img.jpg" alt="Renu Deshmukh" fill priority sizes="(max-width: 760px) 92vw, 460px" />
-        </div>
+        <Portrait />
       </section>
       <ProjectCTA />
     </main>

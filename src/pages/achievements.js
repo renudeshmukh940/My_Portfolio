@@ -1,3 +1,4 @@
+import { Showcase } from '@/components/Scenes';
 import { useRef, useState } from 'react';
 import Head from 'next/head';
 import Image from 'next/image';
@@ -89,10 +90,13 @@ export default function Achievements() {
         <title>Achievements | Renu Deshmukh</title>
         <meta name="description" content="Renu Deshmukh’s certifications, technical learning, and awards." />
       </Head>
-      <header className="site-page-heading">
-        <h1>Achievements</h1>
-        <p>Certifications and recognition across AI, software development, and analytics.</p>
-      </header>
+      <div className="scene-heading">
+        <header className="site-page-heading">
+          <h1>Achievements</h1>
+          <p>Certifications and recognition across AI, software development, and analytics.</p>
+        </header>
+        <Showcase items={awards} onOpen={openAward} awards />
+      </div>
       <div className="credential-grid">
         {awards.map((award) => (
           <button key={award.image} type="button" onClick={() => openAward(award)} aria-haspopup="dialog">
