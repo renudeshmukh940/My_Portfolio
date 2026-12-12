@@ -1,6 +1,6 @@
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import { Outfit } from 'next/font/google';
+import localFont from 'next/font/local';
 import { MotionConfig } from 'framer-motion';
 import { ThemeProvider } from '@/components/Theme';
 import { PortfolioFooter, PortfolioHeader } from '@/components/PortfolioShell';
@@ -10,7 +10,13 @@ import '@/styles/theme.css';
 import '@/styles/studio.css';
 import '@/styles/scenes.css';
 
-const outfit = Outfit({ subsets: ['latin'], variable: '--font-portfolio', display: 'swap', adjustFontFallback: false });
+const outfit = localFont({
+  src: '../fonts/outfit-latin-wght-normal.woff2',
+  weight: '100 900',
+  variable: '--font-portfolio',
+  display: 'swap',
+  adjustFontFallback: false,
+});
 const redesigned = new Set(['/', '/projects', '/CompanyProjects', '/work/[slug]', '/contacts', '/about', '/blogs', '/Educations', '/ExperiencesPage']);
 
 export default function App({ Component, pageProps }) {
