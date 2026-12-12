@@ -11,7 +11,7 @@ import '@/styles/studio.css';
 import '@/styles/scenes.css';
 
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-portfolio', display: 'swap', adjustFontFallback: false });
-const redesigned = new Set(['/', '/projects', '/CompanyProjects', '/work/[slug]', '/contacts', '/about', '/blogs']);
+const redesigned = new Set(['/', '/projects', '/CompanyProjects', '/work/[slug]', '/contacts', '/about', '/blogs', '/Educations', '/ExperiencesPage']);
 
 export default function App({ Component, pageProps }) {
   const { pathname } = useRouter();

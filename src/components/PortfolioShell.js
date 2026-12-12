@@ -78,6 +78,7 @@ export function PortfolioFooter() {
           <nav className="site-footer-links" aria-label="More portfolio pages">
             <Link href="/CompanyProjects">Professional work</Link>
             <Link href="/ExperiencesPage">Experience</Link>
+            <Link href="/Educations">Education</Link>
             <Link href="/achievements">Achievements</Link>
             <Link href={links.resume}>Résumé</Link>
           </nav>
