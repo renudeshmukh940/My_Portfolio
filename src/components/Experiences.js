@@ -1,8 +1,8 @@
 import Head from 'next/head';
 import Link from 'next/link';
-import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll } from 'framer-motion';
-import { ArrowUpRight, BarChart3, Database, FileScan, MessagesSquare, Plus, Download } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { ArrowUpRight, BarChart3, Database, FileScan, MessagesSquare, Plus, Download, X, ArrowDown } from 'lucide-react';
 import { links, professionalProjects } from '@/data/work';
 import { ProjectCTA } from './PortfolioSections';
 import styles from './Journey.module.css';
@@ -35,40 +35,115 @@ const milestones = [
   },
 ];
 
-function Milestone({ entry }) {
+const milestoneId = (entry) => entry.label.replace(' ', '-');
+
+function Milestone({ entry, position, reduced }) {
+  const dialog = useRef(null);
   const projects = (entry.projects || []).map((slug) => professionalProjects.find((project) => project.slug === slug));
   const tools = entry.stack || [...new Set(projects.flatMap((project) => project.stack))];
-  const Icon = entry.icon;
+  const direction = Math.sign(position);
   return (
-    <li id={entry.label.replace(' ', '-')} className={styles.entry}>
-      <div className={styles.date}>{entry.dates}</div>
-      <span className={styles.marker}><Icon size={20} /></span>
-      <article>
-        <p className="site-kicker">{entry.employer || 'Software Developer · MPOnline Limited'}</p>
-        <h2>{entry.title}</h2>
-        <p>{entry.summary}</p>
-        <ul className="tag-list">{tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
-        <details>
-          <summary>My contributions <Plus size={17} /></summary>
+    <motion.article
+      className={styles.card}
+      inert={position ? '' : undefined}
+      aria-hidden={!!position}
+      initial={false}
+      animate={{
+        opacity: position ? 0 : 1,
+        y: direction * 165,
+        rotateX: direction * -18,
+        scale: position ? .91 : 1,
+      }}
+      transition={reduced ? { duration: 0 } : {
+        type: 'spring', stiffness: 155, damping: 24,
+        opacity: { duration: position ? .16 : .34, delay: position ? 0 : .14 },
+      }}
+    >
+      <p className="site-kicker">{entry.employer || 'Software Developer · MPOnline Limited'}</p>
+      <h2>{entry.title}</h2>
+      <p>{entry.summary}</p>
+      <ul className="tag-list">{tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+      <button type="button" aria-haspopup="dialog" onClick={() => dialog.current.showModal()}>
+        My contributions <Plus size={17} />
+      </button>
+      <dialog ref={dialog} aria-label={entry.title} onClick={(event) => {
+        if (event.target === dialog.current) dialog.current.close();
+      }}>
+        <div>
+          <button type="button" aria-label="Close contributions" onClick={() => dialog.current.close()}><X size={20} /></button>
+          <p className="site-kicker">My contributions</p>
+          <h2>{entry.title}</h2>
           {projects.length ? projects.map((project) => (
             <div key={project.slug}>
               <h3>{project.organization}</h3>
               <ul>{project.contributions.map((item) => <li key={item}>{item}</li>)}</ul>
             </div>
           )) : <ul>{entry.work.map((item) => <li key={item}>{item}</li>)}</ul>}
-        </details>
-        {projects.map((project) => (
-          <Link key={project.slug} className="site-text-link" href={'/work/' + project.slug}>{project.title} <ArrowUpRight size={16} /></Link>
+        </div>
+      </dialog>
+      {projects.map((project) => (
+        <Link key={project.slug} className="site-text-link" href={'/work/' + project.slug}>{project.title} <ArrowUpRight size={16} /></Link>
+      ))}
+    </motion.article>
+  );
+}
+
+function Timeline({ reduced }) {
+  const timeline = useRef(null);
+  const [active, setActive] = useState(0);
+  const last = milestones.length - 1;
+  const { scrollYProgress } = useScroll({ target: timeline, offset: ['start start', 'end end'] });
+  const progress = useSpring(scrollYProgress, { stiffness: 145, damping: 26, restDelta: .0001 });
+  const turn = useTransform(progress, [0, 1], [-45, 225]);
+  // Let the card respond even between the larger chapter transitions.
+  const drift = useTransform(progress, value => -12 * Math.sin(value * last * Math.PI * 2));
+  const hue = useTransform(progress, [0, 1], ['#33c6a7', '#8879f4']);
+  useMotionValueEvent(scrollYProgress, 'change', value => setActive(Math.round(value * last)));
+  const current = milestones[active];
+  const Icon = current.icon;
+
+  return (
+    <section ref={timeline} className={styles.timeline} aria-label="Career milestones" style={{ '--count': milestones.length }}>
+      <div className={styles.targets} aria-hidden="true">
+        {milestones.map((entry, index) => (
+          <span key={entry.label} id={milestoneId(entry)} style={{ top: (100 * index / last) + '%' }} />
         ))}
-      </article>
-    </li>
+      </div>
+      <motion.div className={styles.stage} style={{ '--accent': reduced ? '#33c6a7' : hue }}>
+        <div className={'site-container ' + styles.scene}>
+          <div className={styles.dial} aria-hidden="true">
+            <motion.div className={styles.orbit} style={{ rotate: reduced ? 0 : turn }} />
+            <motion.div key={active} className={styles.readout}
+              initial={reduced ? false : { opacity: 0, scale: .86 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .42 }}>
+              <span className={styles.marker}><Icon size={24} /></span>
+              <strong>{current.year}</strong>
+              <span>{current.dates}</span>
+            </motion.div>
+          </div>
+          <motion.div className={styles.deck} aria-live="polite" style={{ y: reduced ? 0 : drift }}>
+            <span className="sr-only">{current.dates}</span>
+            {milestones.map((entry, index) => (
+              <Milestone key={entry.label} entry={entry} position={index - active} reduced={reduced} />
+            ))}
+          </motion.div>
+          <nav className={styles.steps} aria-label="Select experience">
+            <div className={styles.track}><motion.div style={{ scaleX: reduced ? active / last : progress }} /></div>
+            {milestones.map((entry, index) => (
+              <a key={entry.label} href={'#' + milestoneId(entry)} aria-current={active === index ? 'step' : undefined}>
+                {entry.label}
+              </a>
+            ))}
+          </nav>
+          <p className={styles.hint}>0{active + 1} / 0{milestones.length} <ArrowDown size={14} /> {active === last ? 'Continue' : 'Scroll to explore'}</p>
+        </div>
+      </motion.div>
+    </section>
   );
 }
 
 export default function Experience() {
-  const timeline = useRef(null);
   const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: timeline, offset: ['start 70%', 'end 75%'] });
+
   return (
     <main>
       <Head>
@@ -101,10 +176,7 @@ export default function Experience() {
           </nav>
         </div>
       </header>
-      <div className={'site-container ' + styles.timeline} ref={timeline}>
-        <div className={styles.track}><motion.div style={{ scaleY: reduced ? 1 : scrollYProgress }} /></div>
-        <ol>{milestones.map((entry) => <Milestone key={entry.label} entry={entry} />)}</ol>
-      </div>
+      <Timeline reduced={reduced} />
       <ProjectCTA />
     </main>
   );
