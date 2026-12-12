@@ -1,67 +1,9 @@
-import React, { useRef } from 'react'
+import { Showcase } from '@/components/Scenes';
+import { useRef, useState } from 'react';
 import Head from 'next/head';
-import Link from 'next/link';
-import AnimatedText from '@/components/AnimatedText';
-import Layout from '@/components/Layout';
 import Image from 'next/image';
-import { motion, useMotionValue, useScroll } from 'framer-motion';
-import u14 from '../../public/images/articles/MP Councial.jpg';
-import tritiya from '../../public/images/articles/Renu Deshmukh.jpg';
-import TransitionEffect from '@/components/TransitionEffect';
+import { Expand, X } from 'lucide-react';
 
-const FramerImage = motion(Image);
-
-const MotionPicture = ({ title, img, link }) => {
-
-    const x = useMotionValue(0);
-    const y = useMotionValue(0);
-
-    const imgRef = useRef(null);
-
-    function handleMouse(event) {
-        imgRef.current.style.display = "inline-block";
-        x.set(event.pageX);
-        y.set(-10);
-    }
-
-    function handleMouseLeave(event) {
-        imgRef.current.style.display = "none";
-        x.set(0);
-        y.set(0);
-    }
-
-    return (
-        <Link href={link} target='_blank'
-            onMouseMove={handleMouse}
-            onMouseLeave={handleMouseLeave}
-        >
-            <h2 className='capitalize text-xl font-semibold hover:underline xs:text-xs sm:text-sm md:text-base'>{title}</h2>
-            <FramerImage
-                style={{ x: x, y: y }}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1, transition: { duration: 0.2 } }}
-                ref={imgRef} src={img} alt={title} className='z-10 w-96 h-auto hidden absolute rounded-lg xs:w-[50%]' />
-        </Link>
-    )
-}
-
-const Achievement = ({ img, title, date, link }) => {
-    return (
-        <motion.li
-            initial={{ y: 200 }}
-            whileInView={{ y: 0, transition: { duration: 0.8, ease: "easeInOut" } }}
-            viewport={{ once: true }}
-            className='relative w-full p-4 py-6 my-4 rounded-xl flex items-center
-        justify-between bg-light text-dark first: mt-0 border border-solid border-dark
-        border-r-4 border-b-4 xs:text-sm sm:text-sm md:text-base'>
-
-            <MotionPicture title={title} img={img} link={link} className="xs:text-sm sm:text-sm md:text-base" />
-            <span className='text-pink-600 font-semibold pl-4'>
-                {date}
-            </span>
-        </motion.li>
-    )
-}
 const awards = [
     {
         image: '/images/articles/Building_with_the_claude_API.jpg',
@@ -127,71 +69,56 @@ const awards = [
    
 ];
 
-const Achievements = () => {
-    const ref = useRef(null);
-    const { scrollYProgress } = useScroll({
-        target: ref,
-        offset: ["start end", "center start"]
-    })
-    return (
-        <>
-            <Head>
-                <title>
-                    Renu | Achievements Page
-                </title>
-                <meta name='description' content='any description' />
-            </Head>
-            <TransitionEffect />
-            <main>
-                <Layout>
-                    <AnimatedText text={'Achievement Gallery'} className='mb-8 xs:text-2xl sm:text-3xl md:text-4xl' />
-                    <div>
-                        <div className="container mx-auto p-4 pt-6 md:p-6 lg:p-12">
-                            <div className="grid grid-cols-4 xs:grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-                                {awards.map((award, index) => (
-                                    <div key={index} className="bg-white shadow-md rounded p-4">
-                                        <Image
-                                            src={award.image}
-                                            alt={award.title}
-                                            width={300}
-                                            height={200}
-                                            className="w-full h-48 object-fill rounded-t"
-                                        />
-                                        <h2 className="font-bold text-sm w-full text-center mt-4 text-pink-600">
-                                            {award.title}
-                                        </h2>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
+const recognition = [
+  { title: 'On the Spot Award · MPOnline Limited', date: 'January 2025', image: '/images/articles/Renu Deshmukh.jpg' },
+  { title: 'Institute Innovation Council Internship Coordinator', date: '2021–2022' },
+  { title: 'Vigyan Manthan Yatra · MP Council of Science and Technology', date: '15–23 October 2016', image: '/images/articles/MP Councial.jpg' },
+];
 
-                    <h2 className='font-bold text-4xl xs:text-2xl w-full text-center my-16'>Extra Curicular Awards</h2>
-                    <ul className='pb-20'>
-                    <Achievement title={'Selected In Vigyan Manthan Yatra in M.P. council of science and technology'}
-                            img={u14}
-                            
-                            date={'15 - 23 Oct 2016'}
-                            link={''} />
-                       
+export default function Achievements() {
+  const [selected, setSelected] = useState(null);
+  const modal = useRef(null);
 
-                       
+  function openAward(award) {
+    setSelected(award);
+    modal.current.showModal();
+  }
 
-                        <Achievement title={'On the Spot Award (M.P. Online Limited)'}
-                            img={tritiya}
-                            date={'Jan 2025'}
-                            link={''} />
-
-                             <Achievement title={'Institute Innovation Council Internship Coordinator'}
-                           
-                            date={'2021-2022'}
-                            link={''} />
-
-                                          </ul>
-                </Layout>
-            </main >
-        </>
-    )
+  return (
+    <main className="site-container site-section">
+      <Head>
+        <title>Achievements | Renu Deshmukh</title>
+        <meta name="description" content="Renu Deshmukh’s certifications, technical learning, and awards." />
+      </Head>
+      <div className="scene-heading">
+        <header className="site-page-heading">
+          <h1>Achievements</h1>
+          <p>Certifications and recognition across AI, software development, and analytics.</p>
+        </header>
+        <Showcase items={awards} onOpen={openAward} awards />
+      </div>
+      <div className="credential-grid">
+        {awards.map((award) => (
+          <button key={award.image} type="button" onClick={() => openAward(award)} aria-haspopup="dialog">
+            <Image src={award.image} alt="" width={440} height={300} />
+            <span>{award.title}<Expand size={16} /></span>
+          </button>
+        ))}
+      </div>
+      <h2 className="recognition-title">Awards &amp; recognition</h2>
+      {recognition.map((award) => (
+        <div key={award.title} className="recognition-row">
+          {award.image ? <button type="button" onClick={() => openAward(award)}>{award.title} <Expand size={16} /></button> : <span>{award.title}</span>}
+          <small>{award.date}</small>
+        </div>
+      ))}
+      <dialog className="credential-preview" ref={modal} aria-labelledby="award-title">
+        <header>
+          <h2 id="award-title">{selected?.title}</h2>
+          <button type="button" onClick={() => modal.current.close()} aria-label="Close preview"><X size={20} /></button>
+        </header>
+        {selected && <Image src={selected.image} alt={selected.title} width={1200} height={900} />}
+      </dialog>
+    </main>
+  );
 }
-
-export default Achievements

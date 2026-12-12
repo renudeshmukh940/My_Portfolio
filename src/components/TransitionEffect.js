@@ -1,28 +1,16 @@
-import React from 'react'
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
-function TransitionEffect() {
-    return (
-        <>
-            <motion.div className='fixed top-0 bottom-0 right-full w-screen h-screen z-30 bg-blue-300'
-                initial={{ x: "100%", width: "100%" }}
-                animate={{ x: "0%", width: "0%" }}
-                transition={{ duration: 0.8, ease: "easeInOut" }}
-            />
+export default function TransitionEffect() {
+  const reduceMotion = useReducedMotion();
+  if (reduceMotion) return null;
 
-            <motion.div className='fixed top-0 bottom-0 right-full w-screen h-screen z-20 bg-light'
-                initial={{ x: "100%", width: "100%" }}
-                animate={{ x: "0%", width: "0%" }}
-                transition={{ delay: 0.2, duration: 0.8, ease: "easeInOut" }}
-            />
-
-            <motion.div className='fixed top-0 bottom-0 right-full w-screen h-screen z-10 bg-primaryDark'
-                initial={{ x: "100%", width: "100%" }}
-                animate={{ x: "0%", width: "0%" }}
-                transition={{ delay: 0.5, duration: 0.8, ease: "easeInOut" }}
-            />
-        </>
-    )
+  return (
+    <motion.div
+      aria-hidden="true"
+      className="site-route-indicator"
+      initial={{ scaleX: 0, opacity: 1 }}
+      animate={{ scaleX: 1, opacity: 0 }}
+      transition={{ scaleX: { duration: 0.32 }, opacity: { delay: 0.27, duration: 0.18 } }}
+    />
+  );
 }
-
-export default TransitionEffect

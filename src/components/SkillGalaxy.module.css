@@ -1,0 +1,90 @@
+.galaxy { min-width: 0; position: relative; }
+.stage { position: relative; height: clamp(365px, 32vw, 485px); }
+.stage canvas {
+  pointer-events: none;
+  position: absolute;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  max-width: none;
+  mask-image: radial-gradient(ellipse 50% 34%, black 45%, transparent 99%);
+  background:
+    radial-gradient(ellipse 23% 8%, #a8ebe7bb, transparent),
+    radial-gradient(ellipse 36% 14% at 54% 46%, #99a9dd99, transparent),
+    radial-gradient(ellipse 43% 27% at 43% 55%, #b2d0df99, transparent);
+}
+.skill {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateX(min(18vw, 160px)) rotate(calc(-1 * var(--angle)));
+  width: 78px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 24px;
+  touch-action: manipulation;
+}
+.skill span {
+  transform: scale(var(--planet-size, 1));
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, white 38%, #f0f6f3 80%, #c5dcd5);
+  border: 1px solid #fff;
+  color: var(--accent);
+  box-shadow: 0 1px 3px #173c3626, 0 6px 17px #173c3621;
+  transition: transform .22s, box-shadow .22s;
+}
+.skill strong {
+  position: absolute;
+  top: calc(50% + 20px * var(--planet-size, 1));
+  padding: 2px 7px;
+  white-space: nowrap;
+  border-radius: 8px;
+  background: #ffffffea;
+  color: #193e35;
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 680;
+}
+.skill:is(:hover, :focus-visible) span {
+  transform: scale(calc(var(--planet-size, 1) * 1.12));
+  box-shadow: 0 0 0 2px var(--accent), 0 6px 24px #205b4740;
+}
+.caption { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: .86rem; color: var(--body); }
+.caption button, .modal button { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: white; }
+.caption button:hover, .modal button:hover, .modal a:hover { background: var(--mint); }
+.modal { width: min(400px, 92vw); max-height: 72dvh; margin: auto; color: var(--ink); background: var(--paper); border-radius: 18px; overscroll-behavior: contain; box-shadow: 0 25px 75px #0b342d47; }
+.modal[open] { animation: appear .21s ease-out; }
+.modal::backdrop { background: #10292255; backdrop-filter: blur(5px); }
+.modal > div { padding: 16px; }
+.modal header, .modal a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px; }
+.modal header { padding-top: 0; }
+.modal h2 { font-size: 1.35rem; font-weight: 700; letter-spacing: -.035em; }
+.modal a { border-top: 1px solid var(--line); font-weight: 620; line-height: 1.35; }
+.modal small { display: block; margin-top: 3px; font-weight: 450; color: var(--muted); }
+@keyframes appear { from { opacity: 0; transform: translateY(8px) scale(.97); } }
+@media (max-width: 840px) {
+  .stage { height: clamp(320px, 70vw, 420px); }
+  .stage canvas { mask-image: radial-gradient(ellipse 40% 30%, black 53%, transparent); }
+  .skill span { width: 39px; height: 39px; }
+  .skill strong { font-size: 12px; top: 90%; }
+}
+@media (max-width: 460px) {
+  .skill span { width: 32px; height: 32px; }
+  .skill span svg { width: 18px; }
+  .skill strong { top: calc(50% + 16px * var(--planet-size, 1)); font-size: 11px; }
+  .skill { width: 66px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caption .motion { display: none; }
+}
+.galaxy[data-night="true"] canvas {
+  background: radial-gradient(ellipse 31% 16%, #326d95aa, #47368266 60%, transparent);
+}
+.galaxy[data-night="true"] .skill strong { background: #0a1b35d9; color: white; }
+.galaxy[data-night="true"] .caption { color: #d1e1fa; }
+.caption button, .modal button { color: var(--ink); background: var(--white); }

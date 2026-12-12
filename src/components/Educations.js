@@ -1,72 +1,81 @@
-import React, { useRef } from 'react'
-import { useScroll, motion } from 'framer-motion';
-import LiIcon from './LiIcon';
+import Head from 'next/head';
+import Link from 'next/link';
+import { ArrowDown, ArrowUpRight, BookOpen, Calculator, GraduationCap, MapPin } from 'lucide-react';
+import { JourneyRoute, JourneyTimeline } from './Journey';
+import styles from './Journey.module.css';
 
-const Details = ({ type, course, time, address, color }) => {
-    const ref = useRef(null);
-    return (
-        <li ref={ref} className='my-16 first:mt-0 last:mb-0 w-[60%] mx-auto flex flex-col items-start justify-between md:w-[80%]'>
-            <LiIcon reference={ref} color={color} />
-            <motion.div
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, type: "spring" }}
-            >
-                <h3 className='capitalize font-black text-2xl sm:text-xl xs:text-lg text-slate-900 tracking-tight' >
-                    {type}
-                </h3>
-                <div className={`capitalize font-bold ${color === 'blue' ? 'text-blue-600' : 'text-pink-600'} text-sm tracking-widest mt-2`}>
-                    {address}
-                </div>
-                <div className='capitalize font-black text-slate-400 text-xs mt-1 uppercase tracking-[0.2em]'>
-                    {time}
-                </div>
-                <p className='font-medium w-full mt-4 text-slate-600 leading-relaxed'>
-                    {course}
-                </p>
-            </motion.div>
-        </li>
-    );
-};
+const school = 'Urban Higher Secondary School';
+const studies = [
+  {
+    label: 'Class 10', year: '2017', dates: 'Apr 2016 – Mar 2017', icon: BookOpen,
+    title: 'Secondary school', institution: school, city: 'Balaghat',
+    summary: 'I studied mathematics alongside science and social science. In the next stage of school, I chose to focus on mathematics.',
+    subjects: ['Mathematics', 'Science', 'Social science'],
+  },
+  {
+    label: 'Class 12', year: '2019', dates: 'Apr 2018 – Mar 2019', icon: Calculator,
+    title: 'Higher secondary mathematics', institution: school, city: 'Balaghat',
+    summary: 'I studied mathematics, physics and chemistry before moving to Bhopal to pursue computer science.',
+    subjects: ['Mathematics', 'Physics', 'Chemistry'],
+  },
+  {
+    label: 'B.Tech', year: '2023', dates: 'Aug 2019 – Jun 2023', icon: GraduationCap,
+    title: 'B.Tech in Computer Science', institution: 'Rajiv Gandhi Proudyogiki Vishwavidyalaya', city: 'Bhopal',
+    summary: 'I studied data structures and algorithms alongside data analytics. In my final semester, I put Python and SQL to work preparing reports at ART Technology.',
+    subjects: ['Python', 'SQL', 'Data analytics', 'Data structures', 'Algorithms'],
+  },
+];
 
-function Education() {
-    const ref = useRef(null);
-    const { scrollYProgress } = useScroll({
-        target: ref,
-        offset: ["start end", "center start"]
-    })
-    return (
-        <div className='py-20'>
-            <div ref={ref} className='w-[75%] mx-auto relative lg:w-[90%] sm:w-full xs:w-full md:w-full'>
-                <motion.div style={{ scaleY: scrollYProgress }}
-                    className='absolute left-9 top-1 w-[4px] h-full bg-gradient-to-b from-blue-600 to-pink-600 origin-top md:w-[2px] md:left-[30px] xs:left-[20px]' />
-                
-                <ul className='w-full flex flex-col items-start justify-between ml-4'>
-                    <Details 
-                        type='Bachelors Of Technology In Computer Science'
-                        course='Relevant Coursework: Data Analytics, SQL, Python, Data Structure & Algorithms'
-                        time='AUG 2019 - JUNE 2023'
-                        address='Rajiv Gandhi Proudyogiki Vishwavidyalaya, Bhopal (M.P)'
-                        color="blue"
-                    />
-                    <Details 
-                        type='Higher Secondary (12th) - Mathematics'
-                        course='Focus: Mathematics, Physics, Chemistry'
-                        time='APR 2018 - MAR 2019'
-                        address='Urban Higher Secondary School, Balaghat (M.P.)'
-                        color="pink"
-                    />
-                    <Details 
-                        type='Senior Secondary (10th)'
-                        course='Focus: Mathematics, Science, Social Science'
-                        time='APR 2016 - MAR 2017'
-                        address='Urban Higher Secondary School, Balaghat (M.P.)'
-                        color="blue"
-                    />
-                </ul>
-            </div>
-        </div>
-    )
+function EducationCard({ entry }) {
+  const Icon = entry.icon;
+  return (
+    <article className={styles.card}>
+      <div className={styles.schoolHeader}>
+        <p className="site-kicker">{entry.label}</p>
+        <span><MapPin size={15} /> {entry.city}, MP</span>
+      </div>
+      <h2>{entry.title}</h2>
+      <p>{entry.summary}</p>
+      <ul className="tag-list" aria-label="Subjects">
+        {entry.subjects.map(subject => <li key={subject}>{subject}</li>)}
+      </ul>
+      <div className={styles.schoolName}><Icon size={22} />{entry.institution}</div>
+    </article>
+  );
 }
 
-export default Education
+export default function Education() {
+  return (
+    <main>
+      <Head>
+        <title>Education | Renu Deshmukh</title>
+        <meta name="description" content="From school in Balaghat to a B.Tech in Computer Science at Rajiv Gandhi Proudyogiki Vishwavidyalaya in Bhopal." />
+      </Head>
+      <header className={styles.hero}>
+        <div className={'site-container ' + styles.intro}>
+          <div>
+            <p className="site-kicker">Madhya Pradesh, India · 2016–2023</p>
+            <h1>Academic<br /><em>Journey</em></h1>
+            <p>From mathematics in Balaghat to computer science in Bhopal, my studies led me to my first role in data analytics.</p>
+            <a className="site-button site-button-outline" href="#Class-10">Explore my education <ArrowDown size={16} /></a>
+          </div>
+          <JourneyRoute milestones={studies} label="Jump to an education milestone" variant="education" />
+        </div>
+      </header>
+      <JourneyTimeline milestones={studies} label="Education milestones" Card={EducationCard} />
+      <section className={'site-container ' + styles.community}>
+        <div>
+          <p className="site-kicker">Beyond the classroom</p>
+          <h2>From coursework to code</h2>
+        </div>
+        <div>
+          <p>My first reports used SQL and Python. Today I use those same tools to turn school registers into searchable records and build dashboards for examination teams.</p>
+          <div className="site-actions">
+            <Link className="site-text-link" href="/ExperiencesPage">Professional Journey <ArrowUpRight size={16} /></Link>
+            <Link className="site-text-link" href="/achievements">Certifications <ArrowUpRight size={16} /></Link>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
