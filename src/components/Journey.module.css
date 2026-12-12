@@ -34,12 +34,6 @@
 .route a:nth-of-type(2) { left: 36%; top: 44%; }
 .route a:nth-of-type(3) { left: 61%; top: 57%; }
 .route a:nth-of-type(4) { left: 88%; top: 18%; }
-.route[data-route="education"] a:nth-of-type(2) { left: 48%; top: 34%; }
-.route[data-route="education"] a:nth-of-type(3) { left: 87%; top: 18%; }
-.schoolHeader, .schoolHeader span, .schoolName { display: flex; align-items: center; gap: 8px; }
-.schoolHeader { justify-content: space-between; color: var(--muted); font-size: .86rem; }
-.schoolName { gap: 14px; border-top: 1px solid var(--line); margin-top: 22px; padding-top: 20px; font-weight: 560; line-height: 1.35; }
-.schoolName svg { flex: none; color: var(--teal); }
 .route span, .marker {
   width: 50px;
   height: 50px;

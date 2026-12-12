@@ -30,9 +30,9 @@ export default function App({ Component, pageProps }) {
         <link rel="icon" href="/fav/favicon1.ico" />
       </Head>
       <ThemeProvider>
-        <div className={`${outfit.variable} portfolio-site`}>
+        <div id="top" className={`${outfit.variable} portfolio-site`}>
           <PortfolioHeader />
-          <div id="main-content" tabIndex={-1} className={isArticle ? 'site-legacy site-article' : redesigned.has(pathname) ? undefined : 'site-legacy'}>
+          <div id="main-content" tabIndex={-1} className={isArticle ? 'site-article' : redesigned.has(pathname) ? undefined : 'site-legacy'}>
             {isArticle && <div className="reading-progress" aria-hidden="true" />}
             <Component {...pageProps} />
           </div>

@@ -14,7 +14,7 @@ export function Showcase({ items, onOpen, awards = false }) {
   if (!selected) return null;
   const advance = delta => setIndex((current + delta + count) % count);
   return (
-    <div className="showcase" aria-label={awards ? 'Featured certificates' : 'Project preview'} role="group">
+    <div className="showcase" data-projects={!awards} aria-label={awards ? 'Featured certificates' : 'Project preview'} role="group">
       <div className="showcase-stack" onTouchStart={e => { touch.current = e.touches[0].clientX; }}
         onTouchEnd={e => {
           const dx = e.changedTouches[0].clientX - touch.current;

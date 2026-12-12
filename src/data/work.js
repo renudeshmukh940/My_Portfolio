@@ -1,3 +1,7 @@
+import osms from '@/screenshots/osms.png';
+import wcdr from '@/screenshots/wcdr.png';
+import mppsc from '@/screenshots/mppsc.png';
+import mpbse from '@/screenshots/mpbse.png';
 import { personalProjects } from './personalProjects';
 
 export const links = {
@@ -55,7 +59,7 @@ export const professionalProjects = [
     ],
     outcome: 'The workflow automated extraction and transcription while giving operators a place to review the structured output.',
     stack: ['Python', 'EasyOCR', 'Tesseract', 'SQL Server', 'Excel'],
-    image: '/images/projects/osms.png',
+    image: osms.src,
     link: 'https://osms.mponline.gov.in/Portal/SMS/Home/Home.aspx',
   },
   {
@@ -73,7 +77,7 @@ export const professionalProjects = [
     ],
     outcome: 'Applicants could ask common questions inside the portal, and staff had workflows for collecting and reviewing recruitment information.',
     stack: ['n8n', 'LLM APIs', 'ASP.NET MVC', 'C#', 'SQL Server'],
-    image: '/images/projects/wcdr.png',
+    image: wcdr.src,
     link: 'https://chayan.mponline.gov.in/Portal/Services/WCDR/WCDRHome.aspx',
   },
   {
@@ -91,7 +95,7 @@ export const professionalProjects = [
     ],
     outcome: 'Staff could monitor application and refund activity from dashboards and use structured rulebook data for form generation.',
     stack: ['Power BI', 'SQL Server', 'ASP.NET MVC', 'OCR', 'LLMs'],
-    image: '/images/projects/mppsc.png',
+    image: mppsc.src,
     link: 'https://mppsc.mponline.gov.in/Portal/Examinations/MPPSC/Attestation/Home/Home.aspx',
   },
   {
@@ -109,7 +113,7 @@ export const professionalProjects = [
     ],
     outcome: 'The portal could catch unusable uploads before manual review and support application corrections and results.',
     stack: ['ASP.NET MVC', 'C#', 'SQL Server', 'Python', 'JavaScript'],
-    image: '/images/projects/mpbse.png',
+    image: mpbse.src,
     link: 'https://mpbse.mponline.gov.in/MPBSE/MPBSE',
   },
   {

@@ -3,13 +3,11 @@ import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, us
 import { ArrowDown } from 'lucide-react';
 import styles from './Journey.module.css';
 
-export function JourneyRoute({ milestones, label, variant = 'career' }) {
+export function JourneyRoute({ milestones, label }) {
   const reduced = useReducedMotion();
-  const path = variant === 'education'
-    ? 'M66 231 C170 231 177 102 288 102 S430 158 522 54'
-    : 'M66 231 C138 231 132 132 216 132 S295 171 366 171 S453 54 528 54';
+  const path = 'M66 231 C138 231 132 132 216 132 S295 171 366 171 S453 54 528 54';
   return (
-    <nav className={styles.route} data-route={variant} aria-label={label}>
+    <nav className={styles.route} aria-label={label}>
       <svg viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="journey-line"><stop stopColor="var(--teal)" /><stop offset="1" stopColor="var(--alt)" /></linearGradient>

@@ -10,7 +10,7 @@ import { ProjectCTA } from '@/components/PortfolioSections';
 import { personalProjects, professionalProjects } from '@/data/work';
 
 const filters = [
-  { label: 'All work', matches: () => true },
+  { label: 'All projects', matches: () => true },
   { label: 'Professional', matches: (project) => Boolean(project.slug) },
   { label: 'Personal', matches: (project) => Boolean(project.id) },
   { label: 'AI & automation', matches: (project) => ['Document AI', 'AI automation'].includes(project.category) || ['ai', 'machine_learning'].includes(project.tag) },
@@ -31,7 +31,7 @@ export default function ProjectCatalog({ professionalOnly = false }) {
     const text = [project.title, project.description, project.organization, project.category, project.techStack, ...(project.stack ?? [])].join(' ');
     return (!skill || usesSkill(project, skill)) && text.toLowerCase().includes(query.trim().toLowerCase());
   });
-  const title = professionalOnly ? 'Professional work' : 'Project catalog';
+  const title = professionalOnly ? 'Professional work' : 'Projects';
 
   function showDetails(project) {
     trigger.current = document.activeElement;

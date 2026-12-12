@@ -15,7 +15,7 @@ export default function Home() {
     <main>
       <Head>
         <title>Renu Deshmukh | AI Automation & Data Solutions</title>
-        <meta name="description" content="Renu Deshmukh builds document processing pipelines, AI assistants, Power BI dashboards, and web portals. Explore selected work and discuss your project." />
+        <meta name="description" content="Renu Deshmukh builds document processing pipelines, AI assistants, Power BI dashboards, and web portals. Explore projects and discuss your project." />
       </Head>
       <section className="portfolio-hero" aria-labelledby="hero-heading">
         <div className="site-container hero-grid">
@@ -24,7 +24,7 @@ export default function Home() {
             <h1 id="hero-heading">I build AI tools for <em>everyday work.</em></h1>
             <p className="hero-description">I&apos;m Renu Deshmukh. I help teams digitize records, answer routine questions, and track operations with AI and data tools.</p>
             <div className="site-actions">
-              <Link className="site-button site-button-primary" href="/#selected-work">View selected work <ArrowDown size={17} /></Link>
+              <Link className="site-button site-button-primary" href="/#selected-work">View projects <ArrowDown size={17} /></Link>
               <Link className="site-button site-button-outline" href="/contacts">Discuss a project <ArrowUpRight size={17} /></Link>
             </div>
           </div>
@@ -32,7 +32,7 @@ export default function Home() {
         </div>
       </section>
       <section id="selected-work" className="site-section site-container" aria-labelledby="selected-work-heading">
-        <SectionHeading id="selected-work-heading" title="Selected work" description="Try these interactive examples with sample data, then explore the projects behind them." href="/projects" linkText="Browse all work" />
+        <SectionHeading id="selected-work-heading" title="Project Work" description="Try the demos with sample data, then explore how each project works." href="/projects" linkText="All projects" />
         <FeaturedWork />
       </section>
       <section id="services" className="services-section" aria-labelledby="services-heading">
