@@ -16,6 +16,8 @@ export function getStaticProps({ params }) {
 
 export default function CaseStudy({ project }) {
   const service = services.find(({ project: slug }) => slug === project.slug);
+  const current = professionalProjects.findIndex(({ slug }) => slug === project.slug);
+  const next = professionalProjects[(current + 1) % professionalProjects.length];
 
   return (
     <main>
@@ -48,6 +50,10 @@ export default function CaseStudy({ project }) {
             {service && <Link className="site-button site-button-primary" href={`/contacts?service=${service.id}`}>Discuss a similar project <ArrowUpRight size={16} /></Link>}
           </aside>
         </div>
+        <Link className="next-case" href={`/work/${next.slug}`}>
+          <span><small className="site-kicker">Next case study</small>{next.title}</span>
+          <ArrowUpRight />
+        </Link>
       </article>
       <ProjectCTA />
     </main>

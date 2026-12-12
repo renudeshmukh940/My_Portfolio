@@ -3,9 +3,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDown, ArrowUpRight, ChartNoAxesCombined, CodeXml, Download, ScanLine, Workflow } from 'lucide-react';
 import SkillGalaxy from '@/components/SkillGalaxy';
-import { WorkCard } from '@/components/WorkCards';
+import FeaturedWork from '@/components/FeaturedWork';
 import { ProjectCTA, SectionHeading } from '@/components/PortfolioSections';
-import { featuredProjects, links, services } from '@/data/work';
+import { links, services } from '@/data/work';
 
 const serviceIcons = [ScanLine, Workflow, ChartNoAxesCombined, CodeXml];
 
@@ -20,8 +20,8 @@ export default function Home() {
         <div className="site-container hero-grid">
           <div className="hero-copy">
             <p className="site-kicker hero-role"><span /> AI & data engineer</p>
-            <h1 id="hero-heading">I build AI tools that <em>automate manual work.</em></h1>
-            <p className="hero-description">I&apos;m Renu Deshmukh. I build document pipelines, AI assistants, and dashboards for teams working with complex data and repetitive processes.</p>
+            <h1 id="hero-heading">I build AI tools for <em>everyday work.</em></h1>
+            <p className="hero-description">I&apos;m Renu Deshmukh. I help teams digitize records, answer routine questions, and track operations with AI and data tools.</p>
             <div className="site-actions">
               <Link className="site-button site-button-primary" href="/#selected-work">View selected work <ArrowDown size={17} /></Link>
               <Link className="site-button site-button-outline" href="/contacts">Discuss a project <ArrowUpRight size={17} /></Link>
@@ -31,22 +31,24 @@ export default function Home() {
         </div>
       </section>
       <section id="selected-work" className="site-section site-container" aria-labelledby="selected-work-heading">
-        <SectionHeading id="selected-work-heading" title="Selected work" description="Document processing, AI support, and reporting built for real operating teams." href="/projects" linkText="Browse all work" />
-        <div className="work-grid">
-          {featuredProjects.map((project) => <WorkCard key={project.slug} project={project} featured />)}
-        </div>
+        <SectionHeading id="selected-work-heading" title="Selected work" description="Try these interactive examples with sample data, then explore the projects behind them." href="/projects" linkText="Browse all work" />
+        <FeaturedWork />
       </section>
       <section id="services" className="services-section" aria-labelledby="services-heading">
         <div className="site-section site-container">
           <SectionHeading id="services-heading" title="What I can build for you" description="Tell me where your process gets stuck. I can help build the tools that move it forward." />
           <div className="services-grid">
-            {services.map(({ id, title, description, project }, index) => {
+            {services.map(({ id, title, description, project, deliverables }, index) => {
               const Icon = serviceIcons[index];
               return (
                 <article className="service-card" key={id}>
                   <span className="service-icon"><Icon size={23} strokeWidth={1.7} aria-hidden="true" /></span>
                   <h3>{title}</h3>
                   <p>{description}</p>
+                  <details>
+                    <summary>What’s included</summary>
+                    <ul>{deliverables.map((item) => <li key={item}>{item}</li>)}</ul>
+                  </details>
                   <div className="service-links">
                     <Link href={`/contacts?service=${id}`} aria-label={`Discuss this service · ${title}`}>Discuss this service <ArrowUpRight size={15} /></Link>
                     <Link href={`/work/${project}`} aria-label={`See example · ${title}`}>See example</Link>

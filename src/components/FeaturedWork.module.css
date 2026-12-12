@@ -1,0 +1,61 @@
+.card {
+  --tone: #176855;
+  --wash: #d4ede6;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: white;
+  transition: box-shadow .25s;
+}
+.card[data-project="chayan"] { --tone: #67439b; --wash: #e7dffc; }
+.card[data-project="mppsc"] { --tone: #285eae; --wash: #dae9ff; }
+.card:hover { box-shadow: 0 14px 38px #1b3a5014; }
+.demo {
+  background: radial-gradient(#5266891c 1px, transparent 1px) center / 14px 14px, linear-gradient(125deg, #ffffff8a, transparent), var(--wash);
+  min-height: 245px;
+  padding: 24px 10px 17px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 17px;
+  align-items: center;
+  color: var(--tone);
+}
+.demo button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 7px 11px;
+  background: white;
+  font-size: .8rem;
+  border-radius: 20px;
+  font-weight: 650;
+  margin: 2px;
+  box-shadow: 0 2px 5px #1f314114;
+}
+.demo button:hover, .demo button[aria-pressed="true"] { background: var(--tone); color: white; }
+.paper, .chat, .report {
+  width: min(88%, 270px);
+  min-height: 143px;
+  border-radius: 12px;
+  padding: 15px;
+  background: #ffffffef;
+  box-shadow: 0 2px 3px #25416a12, 0 12px 24px #25416a15;
+  font-size: .84rem;
+}
+.paper { transition: transform .4s; }
+.paper[data-extracted="false"] { transform: rotate(-4deg); font-family: Georgia, serif; font-style: italic; }
+.paper > div { display: grid; grid-template-columns: 1fr 3fr 2fr 15px; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--wash); font-size: .78rem; }
+.paper[data-extracted="true"] > div, .chat p { animation: reveal .38s ease-out; }
+.chat strong { display: flex; gap: 6px; align-items: center; }
+.chat p { margin-top: 12px; padding: 10px; border-radius: 0 12px 12px; background: #f2effb; color: #3c315b; line-height: 1.4; }
+.report > div { height: 64px; display: flex; gap: 7%; align-items: end; margin: 10px 4px 0; }
+.report > div > span { position: relative; flex: 1; background: linear-gradient(#72aafa, var(--tone)); border-radius: 4px 4px 0 0; transition: height .45s; }
+.report small { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); }
+.body { padding: 22px; display: flex; flex: 1; flex-direction: column; }
+.body h3 { font-size: 1.45rem; line-height: 1.15; font-weight: 680; letter-spacing: -.04em; margin: 8px 0; }
+.body h3 + p { font-size: .95rem; color: var(--body); margin-bottom: 18px; }
+.body a { margin-top: auto; }
+@keyframes reveal { from { opacity: .2; transform: translateY(6px); } }

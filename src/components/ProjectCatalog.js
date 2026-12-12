@@ -2,7 +2,8 @@ import { useRef, useState } from 'react';
 import Head from 'next/head';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, X } from 'lucide-react';
+import { ArrowLeft, Search, X } from 'lucide-react';
+import { skills, usesSkill } from '@/data/skills';
 import { PersonalProjectLinks, WorkCard } from '@/components/WorkCards';
 import { ProjectCTA } from '@/components/PortfolioSections';
 import { personalProjects, professionalProjects } from '@/data/work';
@@ -18,11 +19,17 @@ const filters = [
 
 export default function ProjectCatalog({ professionalOnly = false }) {
   const [filter, setFilter] = useState(0);
+  const [query, setQuery] = useState('');
+  const [skillName, setSkillName] = useState('');
   const [selected, setSelected] = useState(null);
   const dialog = useRef(null);
   const trigger = useRef(null);
   const projects = professionalOnly ? professionalProjects : [...professionalProjects, ...personalProjects];
-  const visible = projects.filter(filters[filter].matches);
+  const skill = skills.find((item) => item.name === skillName);
+  const visible = projects.filter(filters[filter].matches).filter((project) => {
+    const text = [project.title, project.description, project.organization, project.category, project.techStack, ...(project.stack ?? [])].join(' ');
+    return (!skill || usesSkill(project, skill)) && text.toLowerCase().includes(query.trim().toLowerCase());
+  });
   const title = professionalOnly ? 'Professional work' : 'Project catalog';
 
   function showDetails(project) {
@@ -48,16 +55,33 @@ export default function ProjectCatalog({ professionalOnly = false }) {
           <h1>{title}</h1>
           <p>{professionalOnly ? 'Public service systems, document automation, reporting, and community projects.' : 'Browse client work, public service platforms, and hands-on builds in AI, analytics, and software.'}</p>
         </header>
-        {!professionalOnly && (
-          <div className="catalog-controls">
+        <div className="catalog-controls">
+          {!professionalOnly && (
             <div role="group" aria-label="Filter work" className="site-filter-list">
               {filters.map(({ label }, index) => (
                 <button type="button" key={label} aria-pressed={filter === index} onClick={() => setFilter(index)}>{label}</button>
               ))}
             </div>
-            <span role="status">{visible.length} {visible.length === 1 ? 'project' : 'projects'}</span>
+          )}
+          <div className="catalog-search">
+            <label className="site-search">
+              <Search size={17} aria-hidden="true" />
+              <input type="search" aria-label="Search projects" placeholder="Search projects" value={query} onChange={(event) => setQuery(event.target.value)} />
+            </label>
+            <select aria-label="Filter by skill" value={skillName} onChange={(event) => setSkillName(event.target.value)}>
+              <option value="">All skills</option>
+              {skills.map(({ name }) => <option key={name}>{name}</option>)}
+            </select>
           </div>
-        )}
+        </div>
+        <div className="catalog-count">
+          <span role="status">{visible.length ? `${visible.length} ${visible.length === 1 ? 'project' : 'projects'}` : 'No projects match these filters.'}</span>
+          {(filter > 0 || query || skillName) && <button type="button" onClick={() => {
+            setFilter(0);
+            setQuery('');
+            setSkillName('');
+          }}>Clear filters <X size={14} /></button>}
+        </div>
         <div className="work-grid">
           {visible.map((project) => <WorkCard key={project.slug || project.id} project={project} onDetails={showDetails} />)}
         </div>

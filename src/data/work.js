@@ -12,24 +12,28 @@ export const services = [
   {
     id: 'document-automation',
     title: 'Document automation',
+    deliverables: ['PDF and image intake', 'Field validation and a review queue', 'Spreadsheet export or database integration'],
     description: 'Turn scanned forms, PDFs, and handwritten records into structured data your team can review, export, and use.',
     project: 'osms',
   },
   {
     id: 'ai-assistants',
     title: 'AI assistants & workflows',
+    deliverables: ['A chat interface for your portal', 'Answers grounded in your documentation', 'Workflow integrations and handoff to staff'],
     description: 'Build assistants that answer common questions and connect repetitive tasks across the tools your team already uses.',
     project: 'chayan',
   },
   {
     id: 'analytics',
     title: 'Dashboards & reporting',
+    deliverables: ['SQL data preparation', 'Interactive Power BI reports', 'Scheduled refresh and export setup'],
     description: 'Connect SQL data to Power BI reports that make trends, operational bottlenecks, and follow-up work visible.',
     project: 'mppsc',
   },
   {
     id: 'web-portals',
     title: 'Web portals & internal tools',
+    deliverables: ['Application forms with validation', 'Role-based approval screens', 'Status tracking and reporting'],
     description: 'Build forms, review queues, and operational tools around the rules and approvals your process needs.',
     project: 'mpbse',
   },

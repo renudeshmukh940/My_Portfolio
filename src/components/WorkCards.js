@@ -2,13 +2,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Github, Play } from 'lucide-react';
 
-export function WorkCard({ project, onDetails, featured = false }) {
+export function WorkCard({ project, onDetails }) {
   const title = project.slug
     ? <Link href={`/work/${project.slug}`}>{project.title}</Link>
     : <button type="button" onClick={() => onDetails(project)}>{project.title}</button>;
 
   return (
-    <article className="work-card" data-featured={featured} data-professional={Boolean(project.slug)}>
+    <article className="work-card" data-professional={Boolean(project.slug)}>
       <div className="work-card-image">
         <Image src={project.image} alt="" fill sizes="(max-width: 680px) 92vw, (max-width: 960px) 45vw, 400px" />
       </div>
@@ -16,7 +16,7 @@ export function WorkCard({ project, onDetails, featured = false }) {
         <p className="site-kicker">{project.category}</p>
         <h3>{title}<ArrowUpRight aria-hidden="true" size={20} /></h3>
         <p className="work-card-description">{project.description}</p>
-        {project.stack && <ul className="tag-list" aria-label="Tools">{project.stack.slice(0, 3).map((tool) => <li key={tool}>{tool}</li>)}</ul>}
+        <ul className="tag-list" aria-label="Tools">{(project.stack ?? project.techStack.split(', ')).slice(0, 3).map((tool) => <li key={tool}>{tool}</li>)}</ul>
       </div>
     </article>
   );
