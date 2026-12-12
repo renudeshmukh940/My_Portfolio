@@ -6,7 +6,7 @@
   border: 1px solid var(--line);
   border-radius: 18px;
   overflow: hidden;
-  background: white;
+  background: var(--white);
   transition: box-shadow .25s;
 }
 .card[data-project="chayan"] { --tone: #67439b; --wash: #e7dffc; }
@@ -58,4 +58,11 @@
 .body h3 { font-size: 1.45rem; line-height: 1.15; font-weight: 680; letter-spacing: -.04em; margin: 8px 0; }
 .body h3 + p { font-size: .95rem; color: var(--body); margin-bottom: 18px; }
 .body a { margin-top: auto; }
+:global(.dark) .card { --wash: #12393c; --tone: #80e7d2; }
+:global(.dark) .card[data-project="chayan"] { --wash: #2c254b; --tone: #d1b5ff; }
+:global(.dark) .card[data-project="mppsc"] { --wash: #142f54; --tone: #9bc9ff; }
+:global(.dark) .demo { background: radial-gradient(#ffffff17 1px, transparent 1px) center / 14px 14px, var(--wash); }
+:global(.dark) .demo :is(.paper, .chat, .report, button) { background: var(--white); }
+:global(.dark) .demo button:is(:hover, [aria-pressed="true"]) { background: var(--tone); color: #091827; }
+:global(.dark) .chat p { background: var(--wash); color: var(--ink); }
 @keyframes reveal { from { opacity: .2; transform: translateY(6px); } }

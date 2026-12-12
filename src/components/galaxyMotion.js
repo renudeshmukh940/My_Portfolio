@@ -1,5 +1,11 @@
 const turn = Math.PI * 2;
 
+// Phase, orbital radius and apparent planet diameter for each skill.
+const orbits = [
+  [6, .98, 1.31], [53, .73, .89], [96, 1, 1.13], [145, .88, 1.04],
+  [185, .68, .84], [222, 1, 1.1], [267, .83, .92], [319, .96, 1.26],
+];
+
 // Seed the spiral arms once so each star follows a continuous path.
 function makeStars() {
   let seed = 91;
@@ -151,13 +157,18 @@ export function animateGalaxy(stage) {
 
     // Separate near and far lanes leave enough room for operable skill labels.
     nodes.forEach((node, index) => {
-      const angle = turn * index / nodes.length + elapsed * .048 + pan * .1;
+      const [phase, distance, diameter] = orbits[index];
+      const orbit = compact ? .8 + (distance - .68) * .62 : distance;
+      // Bounded differences in angular speed prevent planets overtaking one another.
+      const angle = phase * turn / 360 + elapsed * .048 + pan * .1
+        + (1 - orbit) * .25 * Math.sin(elapsed * .17);
       const depth = Math.sin(angle);
-      const scale = 1 + depth * .14;
-      const x = radius * Math.cos(angle) * .97 * scale;
-      const lane = .32 + .026 * Math.sin(index * 2.3 + elapsed * .09);
-      const y = height * lane * depth + x * roll + tilt * depth * 18;
-      node.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+      const perspective = 1 + depth * .12;
+      const scale = perspective * diameter;
+      const x = radius * orbit * Math.cos(angle) * perspective;
+      const y = height * (.15 + orbit * .21) * depth + x * roll + tilt * depth * 18;
+      node.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0)`;
+      node.style.setProperty('--planet-size', scale);
       node.style.zIndex = String(Math.round(12 + depth * 10));
       const cluster = Math.min(72, width * .138) * scale;
       for (let j = 0; j < 36; j++) {

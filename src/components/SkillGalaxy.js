@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
+import { Theme, ThemeSwitch } from './Theme';
 import Link from 'next/link';
 import { skills, usesSkill } from '@/data/skills';
-import { ArrowUpRight, Moon, Pause, Play, Sun, X } from 'lucide-react';
+import { ArrowUpRight, Pause, Play, X } from 'lucide-react';
 import { personalProjects, professionalProjects } from '@/data/work';
 import { animateGalaxy } from './galaxyMotion';
 import styles from './SkillGalaxy.module.css';
@@ -13,7 +14,7 @@ export default function SkillGalaxy() {
   const dialog = useRef(null);
   const [selected, setSelected] = useState(null);
   const [paused, setPaused] = useState(false);
-  const [night, setNight] = useState(false);
+  const { night } = useContext(Theme);
 
   useEffect(() => animateGalaxy(stage.current), []);
   useEffect(() => {
@@ -37,9 +38,7 @@ export default function SkillGalaxy() {
       </div>
       <div className={styles.caption}>
         Select a skill to see projects
-        <button type="button" aria-label={night ? 'Switch to daylight' : 'Switch to deep space'} title={night ? 'Daylight' : 'Deep space'} onClick={() => setNight(!night)}>
-          {night ? <Sun size={15} /> : <Moon size={15} />}
-        </button>
+        <ThemeSwitch />
         <button className={styles.motion} type="button" aria-label={paused ? 'Resume galaxy motion' : 'Pause galaxy motion'} onClick={() => setPaused(!paused)}>
           {paused ? <Play size={13} /> : <Pause size={13} />}
         </button>

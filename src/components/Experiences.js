@@ -1,190 +1,111 @@
-import React, { useRef } from 'react';
-import { useScroll, motion } from 'framer-motion';
-import LiIcon from './LiIcon';
 import Head from 'next/head';
-import TransitionEffect from './TransitionEffect';
-import Layout from './Layout';
-import AnimatedText from './AnimatedText';
+import Link from 'next/link';
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll } from 'framer-motion';
+import { ArrowUpRight, BarChart3, Database, FileScan, MessagesSquare, Plus, Download } from 'lucide-react';
+import { links, professionalProjects } from '@/data/work';
+import { ProjectCTA } from './PortfolioSections';
+import styles from './Journey.module.css';
 
+const milestones = [
+  {
+    year: '2023', label: 'Data', dates: 'Mar – May 2023', icon: Database,
+    title: 'From raw data to reports', employer: 'Intern · ART Technology',
+    summary: 'I started with SQL Server and Python, collecting and cleaning data for custom Power BI and SSRS reports.',
+    work: ['Wrote and optimized SQL queries in SSMS and worked with SSIS.', 'Built Python scripts to collect, clean, and combine data from multiple sources.'],
+    stack: ['Python', 'SQL Server', 'Power BI', 'SSRS'],
+  },
+  {
+    year: '2023', label: 'Analytics', dates: 'Jul 2023 – Nov 2024', icon: BarChart3,
+    title: 'Reporting for 100,000+ candidate records',
+    summary: 'For the MPPSC examination portal, I optimized SQL queries and built dashboards to track applications, objections, and refunds.',
+    projects: ['mppsc'],
+  },
+  {
+    year: '2024', label: 'Automation', dates: 'Nov 2024 – Present', icon: MessagesSquare,
+    title: 'An AI assistant for applicants',
+    summary: 'I integrated an n8n and LLM chatbot into the Chayan recruitment portal and built tools for vacancy collection and document review.',
+    projects: ['chayan'],
+  },
+  {
+    year: '2026', label: 'Document AI', dates: 'Jan 2026 – Present', icon: FileScan,
+    title: 'Turning handwritten registers into data',
+    summary: 'I built an OCR pipeline for school registers and added photo and document quality checks to student applications.',
+    projects: ['osms', 'mpbse'],
+  },
+];
 
-// Sub-component for individual project entries (no position/company heading)
-const ProjectDetails = ({ project, time, address, workList }) => {
-    const ref = useRef(null);
-    return (
-        <li ref={ref} className='my-8 first:mt-0 last:mb-0 w-[60%] mx-auto flex flex-col items-start justify-between md:w-[80%]'>
-            <LiIcon reference={ref} />
-            <motion.div
-                initial={{ y: 50, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5, type: "spring" }}
-            >
-                <span className='inline-block px-3 py-1 mb-2 text-sm font-bold text-primary bg-primary/10 rounded-full border border-primary/20'>
-                    📂 {project}
-                </span>
-                <div className='capitalize font-medium text-black md:text-sm sm:text-sm xs:text-sm mb-4 font-bold'>
-                    {time} | {address}
-                </div>
-                <div className='font-medium w-full md:text-sm'>
-                    <ul className='space-y-3'>
-                        {workList.map((item, index) => (
-                            <li key={index} className='flex gap-2 text-black'>
-                                <span className='text-primary font-bold'>•</span>
-                                <span className='font-semibold'>{item}</span>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            </motion.div>
-        </li>
-    );
-};
-
-// Standalone component for entries with their own position/company (e.g. Intern)
-const Details = ({ position, company, time, address, workList }) => {
-    const ref = useRef(null);
-    return (
-        <li ref={ref} className='my-12 first:mt-0 last:mb-0 w-[60%] mx-auto flex flex-col items-start justify-between md:w-[80%]'>
-            <LiIcon reference={ref} />
-            <motion.div
-                initial={{ y: 50, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5, type: "spring" }}
-            >
-                <h3 className='capitalize font-bold text-2xl sm:text-xl xs:text-lg mb-1' >
-                    {position}&nbsp; <span className='text-primary capitalize'>@ {company}</span>
-                </h3>
-                <div className='capitalize font-medium text-black md:text-sm sm:text-sm xs:text-sm mb-4 font-bold'>
-                    {time} | {address}
-                </div>
-                <div className='font-medium w-full md:text-sm'>
-                    <ul className='space-y-3'>
-                        {workList.map((item, index) => (
-                            <li key={index} className='flex gap-2 text-black'>
-                                <span className='text-primary font-bold'>•</span>
-                                <span className='font-semibold'>{item}</span>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            </motion.div>
-        </li>
-    );
-};
-
-function Experience() {
-    const ref = useRef(null);
-    const { scrollYProgress } = useScroll({
-        target: ref,
-        offset: ["start end", "center start"]
-    });
-    return (
-        <>
-        <Head>
-            <title>Renu | Experience</title>
-            <meta name='description' content='Professional experience of Renu Deshmukh' />
-        </Head>
-        <TransitionEffect />
-        <main>
-            <Layout> 
-                <AnimatedText text={'Professional Journey'} className='mb-16 xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl uppercase tracking-tighter' />
-  
-                <div ref={ref} className='w-[75%] mx-auto relative lg:w-[90%] sm:w-full xs:w-full md:w-full'>
-                    <motion.div style={{ scaleY: scrollYProgress }} className='absolute left-9 top-1 w-[4px] h-full bg-dark dark:bg-light origin-top md:w-[2px] md:left-[30px] xs:left-[20px]' />
-                    
-                    <ul className='w-full flex flex-col items-start justify-between ml-4 xs:ml-2'>
-
-                        {/* ── MPOnline Limited — shown once ── */}
-                        <li className='w-[60%] mx-auto md:w-[80%] mt-0 mb-2'>
-                            <motion.div
-                                initial={{ y: 50, opacity: 0 }}
-                                whileInView={{ y: 0, opacity: 1 }}
-                                transition={{ duration: 0.5, type: "spring" }}
-                            >
-                                <h3 className='capitalize font-bold text-2xl sm:text-xl xs:text-lg mb-1'>
-                                   Software Developer&nbsp; <span className='text-primary capitalize'>@ MPOnline Limited</span>
-                                </h3>
-                            </motion.div>
-                        </li>
-
-                        <ProjectDetails 
-                            project='MPBSE (Madhya Pradesh Board of Secondary Education) Project'
-                            time='01/2026 - Current' 
-                            address='Bhopal'
-                            workList={[
-                                "Developed and maintained application modules for Classes 9th–12th, including Main Form, Late Fee Form, and Edit Application Form.",
-                                "Contributed to the Result Module, ensuring accurate data processing and seamless result display.",
-                                "Implemented AI-based face validation to verify student photo uploads and prevent incorrect or mismatched images.",
-                                "Developed AI-driven document validation to detect blank, blurred, or unreadable images/PDFs, improving data quality.",
-                                "Applied validation checks to ensure uploaded documents meet clarity and readability standards.",
-                                "Designed and optimized SQL queries and stored procedures for efficient data handling.",
-                                "Technologies: ASP.NET (C#), MVC, SQL Server, JavaScript, Python, n8n, LLM APIs."
-                            ]}
-                        />
-
-                        <ProjectDetails 
-                            project='OSMS (Online School Management System) Project'
-                            time='01/2026 - Current' 
-                            address='Bhopal'
-                            workList={[
-                                "Designed and implemented an end-to-end AI pipeline to extract structured data from handwritten school registers using OCR and image processing.",
-                                "Utilized EasyOCR/Tesseract for handwritten text recognition and applied preprocessing techniques (noise removal, image enhancement) to improve extraction accuracy.",
-                                "Built a data post-processing module to map unstructured OCR output into structured tabular format aligned with original register columns.",
-                                "Developed a scalable backend system to store extracted data into SQL Server with validation and error handling mechanisms.",
-                                "Created an interactive UI to visualize extracted data in grid format and implemented Excel export functionality for reporting and analysis.",
-                                "Reduced manual data entry effort by automating digitization of handwritten records and improved operational efficiency."
-                            ]}
-                        />
-
-                        <ProjectDetails 
-                            project='WCDR (Women and Child Development) Project'
-                            time='11/2024 - Current' 
-                            address='Bhopal'
-                            workList={[
-                                "Developed and maintained core modules including Application Form, Edit Application, Document Verification, and Objection Management.",
-                                "Implemented vacancy collection system across multiple administrative levels (State, District, Block, CDPO, DPO).",
-                                "Contributed to Pre-Provisional and Final Merit List generation for Worker and Helper posts.",
-                                "Designed and deployed an AI-powered chatbot using n8n workflows and LLM APIs integrated with the Chayan Portal.",
-                                "Worked on AI-driven automation workflows to streamline repetitive processes and reduce manual effort.",
-                                "Performed data validation, bug fixing, and performance optimization to ensure stable system functionality.",
-                                "Technologies: ASP.NET MVC, C#, SQL Server, Python, n8n, LLM APIs."
-                            ]}
-                        />
-
-                        <ProjectDetails 
-                            project='MPPSC (Madhya Pradesh Public Service Commission) Project'
-                            time='07/2023 - 11/2024' 
-                            address='Bhopal'
-                            workList={[
-                                "Designed Power BI dashboards to visualize application trends, objection resolution rates, and refund analytics, improving decision-making by 20%.",
-                                "Developed and optimized SQL queries to process 100,000+ candidate records for workflows, results, and refunds.",
-                                "Worked on Application, Edit, and Court Case modules, implementing dynamic business logic based on government rules.",
-                                "Automated admit card and call letter generation using ASP.NET MVC and SQL Server, improving operational efficiency.",
-                                "Built an AI-powered system to extract and process data from handwritten registers and 40-60 page rulebooks using OCR and LLMs.",
-                                "Designed an end-to-end pipeline to convert unstructured handwritten/PDF data into structured format for form generation.",
-                                "Conducted security audits implementing DoS protection, CAPTCHA, and input validation for large-scale systems."
-                            ]}
-                        />
-
-                        {/* ── ART Technology — separate entry ── */}
-                        <Details 
-                            position='Intern' 
-                            company='ART technology' 
-                            time='03/2023 - 05/2023' 
-                            address='Bhopal'
-                            workList={[
-                                "Worked extensively with SQL Server (SSMS, SSIS) to design, optimize, and maintain dynamic SQL scripts and queries.",
-                                "Developed custom reports and dashboards using Power BI and SSRS for data visualization.",
-                                "Built web scraping scripts using Python to extract data from various sources supporting decision-making workflows.",
-                                "Leveraged Python for cleaning, transforming, and integrating scraped data into analytical tools."
-                            ]}
-                        />
-                    </ul>
-                </div>
-                <div className='my-40'> </div>
-            </Layout>
-        </main>
-        </>
-    );
+function Milestone({ entry }) {
+  const projects = (entry.projects || []).map((slug) => professionalProjects.find((project) => project.slug === slug));
+  const tools = entry.stack || [...new Set(projects.flatMap((project) => project.stack))];
+  const Icon = entry.icon;
+  return (
+    <li id={entry.label.replace(' ', '-')} className={styles.entry}>
+      <div className={styles.date}>{entry.dates}</div>
+      <span className={styles.marker}><Icon size={20} /></span>
+      <article>
+        <p className="site-kicker">{entry.employer || 'Software Developer · MPOnline Limited'}</p>
+        <h2>{entry.title}</h2>
+        <p>{entry.summary}</p>
+        <ul className="tag-list">{tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+        <details>
+          <summary>My contributions <Plus size={17} /></summary>
+          {projects.length ? projects.map((project) => (
+            <div key={project.slug}>
+              <h3>{project.organization}</h3>
+              <ul>{project.contributions.map((item) => <li key={item}>{item}</li>)}</ul>
+            </div>
+          )) : <ul>{entry.work.map((item) => <li key={item}>{item}</li>)}</ul>}
+        </details>
+        {projects.map((project) => (
+          <Link key={project.slug} className="site-text-link" href={'/work/' + project.slug}>{project.title} <ArrowUpRight size={16} /></Link>
+        ))}
+      </article>
+    </li>
+  );
 }
 
-export default Experience;
+export default function Experience() {
+  const timeline = useRef(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: timeline, offset: ['start 70%', 'end 75%'] });
+  return (
+    <main>
+      <Head>
+        <title>Professional Journey | Renu Deshmukh</title>
+        <meta name="description" content="Explore Renu Deshmukh’s work in reporting, public service platforms, and document AI at ART Technology and MPOnline." />
+      </Head>
+      <header className={styles.hero}>
+        <div className={'site-container ' + styles.intro}>
+          <div>
+            <p className="site-kicker">Bhopal, India · 2023 to present</p>
+            <h1>Professional<br /><em>Journey</em></h1>
+            <p>From my first SQL reports to AI systems for public services, explore the projects that shaped how I build software.</p>
+            <a className="site-button site-button-outline" href={links.resume} download>Download résumé <Download size={16} /></a>
+          </div>
+          <nav className={styles.route} aria-label="Jump to a career milestone">
+            <svg viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="journey-line"><stop stopColor="#34b99c" /><stop offset="1" stopColor="#7787ed" /></linearGradient>
+              </defs>
+              <motion.path d="M66 231 C138 231 132 132 216 132 S295 171 366 171 S453 54 528 54"
+                stroke="url(#journey-line)" strokeWidth="3" fill="none"
+                initial={reduced ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.65, ease: 'easeInOut' }} />
+            </svg>
+            {milestones.map(({ year, label, icon: Icon }, index) => (
+              <a key={label} href={'#' + label.replace(' ', '-')} style={{ '--step': index }}>
+                <span><Icon size={21} /></span>
+                <strong>{label}</strong><small>{year}</small>
+              </a>
+            ))}
+          </nav>
+        </div>
+      </header>
+      <div className={'site-container ' + styles.timeline} ref={timeline}>
+        <div className={styles.track}><motion.div style={{ scaleY: reduced ? 1 : scrollYProgress }} /></div>
+        <ol>{milestones.map((entry) => <Milestone key={entry.label} entry={entry} />)}</ol>
+      </div>
+      <ProjectCTA />
+    </main>
+  );
+}

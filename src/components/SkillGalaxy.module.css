@@ -26,6 +26,7 @@
   touch-action: manipulation;
 }
 .skill span {
+  transform: scale(var(--planet-size, 1));
   display: grid;
   place-items: center;
   width: 40px;
@@ -39,7 +40,7 @@
 }
 .skill strong {
   position: absolute;
-  top: 90%;
+  top: calc(50% + 20px * var(--planet-size, 1));
   padding: 2px 7px;
   white-space: nowrap;
   border-radius: 8px;
@@ -50,7 +51,7 @@
   font-weight: 680;
 }
 .skill:is(:hover, :focus-visible) span {
-  transform: scale(1.14);
+  transform: scale(calc(var(--planet-size, 1) * 1.12));
   box-shadow: 0 0 0 2px var(--accent), 0 6px 24px #205b4740;
 }
 .caption { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: .86rem; color: var(--body); }
@@ -75,7 +76,7 @@
 @media (max-width: 460px) {
   .skill span { width: 32px; height: 32px; }
   .skill span svg { width: 18px; }
-  .skill strong { top: 82%; font-size: 11px; }
+  .skill strong { top: calc(50% + 16px * var(--planet-size, 1)); font-size: 11px; }
   .skill { width: 66px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -86,4 +87,4 @@
 }
 .galaxy[data-night="true"] .skill strong { background: #0a1b35d9; color: white; }
 .galaxy[data-night="true"] .caption { color: #d1e1fa; }
-.caption button { color: var(--ink); }
+.caption button, .modal button { color: var(--ink); background: var(--white); }

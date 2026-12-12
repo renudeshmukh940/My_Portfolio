@@ -3,10 +3,12 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Menu, X } from 'lucide-react';
 import { links } from '@/data/work';
+import { ThemeSwitch } from './Theme';
 
 const navigation = [
   { href: '/projects', label: 'Work' },
   { href: '/#services', label: 'Services' },
+  { href: '/ExperiencesPage', label: 'Professional Journey' },
   { href: '/about', label: 'About' },
   { href: '/blogs', label: 'Writing' },
 ];
@@ -45,6 +47,7 @@ export function PortfolioHeader() {
       <a className="site-skip" href="#main-content">Skip to content</a>
       <div className="site-container site-nav-row">
         <Brand />
+        <ThemeSwitch />
         <button ref={toggle} type="button" className="site-nav-toggle" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="site-navigation" onClick={() => setOpen(!open)}>
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
